@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: ai-software-interviewer
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  ai:
+    openai:
+      # Keep auto-config happy (audio/embedding beans require a key) but we use our
+      # explicit OpenAiChatModel bean from ChatModelConfig instead.
+      api-key: {write Api key}
+
+server:
+  port: 8080
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+
+# OpenAI (or any OpenAI-compatible gateway) settings used by ChatModelConfig.
+# For OpenRouter set OPENAI_BASE_URL=https://openrouter.ai/api/v1 and
+# OPENAI_CHAT_MODEL to an OpenRouter model id such as openai/gpt-4o-mini.
+openai:
+  base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+  api-key: {write Api key}
+  completions-path: ${OPENAI_COMPLETIONS_PATH:/v1/chat/completions}
+  chat:
+    model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+    temperature: 0.5
+
+logging:
+  level:
+    com.interviewer: INFO
